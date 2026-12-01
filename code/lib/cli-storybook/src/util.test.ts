@@ -138,7 +138,7 @@ describe('getProjects', () => {
 });
 
 describe('hasYarnPnpLoader', () => {
-  it('finds the lockfile of a pnpm project inside a Yarn PnP repository from a relative config dir', () => {
+  it('ignores the parent Yarn PnP loader when a relative config dir points into a pnpm project', () => {
     createFixture({
       'yarn.lock': '',
       '.pnp.cjs': '',

@@ -19,7 +19,6 @@ import type { DoctorCheckResult, ProjectDoctorResults } from './types.ts';
 import { DiagnosticStatus, DiagnosticType } from './types.ts';
 
 const getStorybookData = vi.spyOn(mainConfigFile, 'getStorybookData');
-vi.spyOn(util, 'hasYarnPnpLoader').mockImplementation((configDir) => configDir === 'custom-config');
 
 const projectData = {
   configDir: '.storybook',
@@ -28,6 +27,16 @@ const projectData = {
 };
 
 describe('getDoctorDiagnostics', () => {
+  const hasYarnPnpLoader = vi.spyOn(util, 'hasYarnPnpLoader');
+
+  afterAll(() => {
+    hasYarnPnpLoader.mockRestore();
+  });
+
+  beforeEach(() => {
+    hasYarnPnpLoader.mockImplementation((configDir) => configDir === 'custom-config');
+  });
+
   it('reports a captured configuration error instead of the version fallback', async () => {
     const results = await getDoctorDiagnostics({
       ...projectData,
